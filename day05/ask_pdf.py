@@ -22,8 +22,15 @@ def ask_pdf(question, model=MODEL, client=None):
     #     {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": pdf}}
     #     {"type": "text", "text": question + " Answer in one sentence and give the page number."}
     #     with max_tokens=500. Return text_of(reply), reply.usage
-    raise NotImplementedError("Finish TODO 1")
-
+    reply = client.messages.create(
+        model=model,
+        max_tokens=500,
+        messages=[{"role": "user", "content": [
+            {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": pdf}},
+            {"type": "text", "text": question + " Answer in one sentence and give the page number."},
+        ]}]
+    )
+    return text_of(reply), reply.usage
 
 def main():
     client = get_client()

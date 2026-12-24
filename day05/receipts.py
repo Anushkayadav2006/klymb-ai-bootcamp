@@ -30,8 +30,16 @@ def read_receipt(path, model=MODEL, client=None):
     #     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": image}}
     #     {"type": "text", "text": "Read this receipt. Use null for anything you can't read."}
     #     and output_format=Receipt. Return reply.parsed_output, reply.usage
-    raise NotImplementedError("Finish TODO 1")
-
+    reply = client.messages.parse(
+        model=model,
+        max_tokens=1000,
+        messages=[{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": image}},
+            {"type": "text", "text": "Read this receipt. Give the date as YYYY-MM-DD. Use null for anything you can't read."},
+        ]}],
+        output_format=Receipt,
+    )
+    return reply.parsed_output, reply.usage
 
 def main():
     client = get_client()
